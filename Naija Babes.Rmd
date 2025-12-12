@@ -1,0 +1,68 @@
+---
+title: "Naija Babez"
+output: html_document
+date: "`r Sys.Date()`"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+#Import data
+install.packages("openxlsx") 
+library(openxlsx)
+A<- read.xlsx("A.xlsx")
+B<-  read.xlsx("B.xlsx")
+H<-  read.xlsx("H.xlsx")
+P<-  read.xlsx("P.xlsx")
+S<-  read.xlsx("SouthEast.xlsx")
+
+## Creating New Columns and renaming columns to ensure consistent column names
+A$ID = NA
+B$ID = NA
+colnames(H)[1]<- "ID"
+
+colnames(H)[4]<- "Belief"
+
+colnames(H)[5]<- "PH"
+
+colnames(H)[6]<- "MH"
+
+H$SES5 <- NA
+
+H$Region <- NA
+
+P$ID<- NA
+
+colnames(S)[3]<- "MH"
+
+colnames(S)[2]<- "PH"
+
+# Checking if code worked 
+dim(A)
+dim(B)
+dim(P)
+dim(H)
+
+ALL <- rbind( A, B, P, H, S)
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r cars}
+summary(cars)
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+plot(pressure)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
